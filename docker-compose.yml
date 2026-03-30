@@ -1,0 +1,34 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo:latest
+    container_name: todo-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: todosdb
+
+  backend:
+    build: ./backend
+    container_name: todo-backend
+    ports:
+      - '3001:3001'
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URI: mongodb://mongo:27017/todosdb
+
+  frontend:
+    build: ./frontend
+    container_name: todo-frontend
+    ports:
+      - '3000:80'
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
