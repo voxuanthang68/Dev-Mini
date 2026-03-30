@@ -6,7 +6,7 @@ const Todo = require('./models/Todo');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://mongo:27017/todosdb';
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/todosdb';
 const APP_NAME = process.env.APP_NAME || 'MyTodoApp';
 
 app.use(cors({ origin: 'http://localhost:3000' }));
@@ -25,9 +25,9 @@ app.get('/health', (req, res) => {
 // About
 app.get('/about', (req, res) => {
   res.json({
-    name: 'Your Name',
-    studentId: '123456',
-    class: 'CNTT01',
+    name: 'Võ Xuân Thắng',
+    studentId: '2251220113',
+    class: '22CT3',
     app: APP_NAME
   });
 });

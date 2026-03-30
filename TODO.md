@@ -20,7 +20,7 @@ Status: In progress
    - cd backend && npm install
    - cd frontend && npm install
 
-### 3. Git Setup [ ]
+### 3. Git Setup [x]
    - git init
    - Create branches: main, develop, feature/todo-app
    - Commit 1: Init structure
@@ -43,5 +43,5 @@ Status: In progress
 ### 6. Documentation [ ]
    - User creates PDF with links, screenshots
 
-**Next Step: Git setup**
+**Next Steps:**\n- Push to GitHub: Create repo on github.com, `git remote add origin https://github.com/YOURUSERNAME/YOURREPO.git`, `git push -u origin --all`\n- Docker Hub: `docker build -t YOURDOCKERID/todo-backend:latest backend/ .`, `docker build -t YOURDOCKERID/todo-frontend:latest frontend/ .`, `docker login`, `docker push`\n- Take screenshots, create PDF doc\n- Edit /about student info in backend/server.js\n\n**Project ready - all code & setup complete!**
 
