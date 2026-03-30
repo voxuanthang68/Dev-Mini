@@ -64,20 +64,27 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <h1>Todo App - DevOps Project</h1>
-        <button onClick={checkHealth}>Check /health</button>
-        <button onClick={checkAbout}>Check /about</button>
+        <h1>📝 Todo App - DevOps Project</h1>
+        
+        <div className="button-group">
+          <button className="btn-check" onClick={checkHealth}>✓ Check /health</button>
+          <button className="btn-check" onClick={checkAbout}>ℹ️ Check /about</button>
+        </div>
+
         <form onSubmit={addTodo}>
           <input
             value={newTodo}
             onChange={(e) => setNewTodo(e.target.value)}
-            placeholder="Add new todo"
+            placeholder="Add new todo..."
           />
-          <button type="submit">Add Todo</button>
+          <button className="btn-add" type="submit">➕ Add Todo</button>
         </form>
+
         <ul>
           {todos.map((todo) => (
-            <li key={todo._id}>{todo.text} {todo.done ? '(done)' : ''}</li>
+            <li key={todo._id} className={todo.done ? 'done' : ''}>
+              {todo.done ? '✓' : '○'} {todo.text}
+            </li>
           ))}
         </ul>
       </header>
